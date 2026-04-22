@@ -1,65 +1,215 @@
-import Image from "next/image";
+"use client";
+
+import { useRef, useState, useEffect } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { products } from "@/lib/data/products";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const totalPages = 3; // 12 products / 4 per page
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (scrollRef.current) {
+        const scrollLeft = scrollRef.current.scrollLeft;
+        const cardWidth = scrollRef.current.offsetWidth / 4;
+        const newIndex = Math.round(scrollLeft / (cardWidth * 4));
+        setActiveIndex(newIndex);
+      }
+    };
+
+    const scrollEl = scrollRef.current;
+    if (scrollEl) {
+      scrollEl.addEventListener("scroll", handleScroll, { passive: true });
+      return () => scrollEl.removeEventListener("scroll", handleScroll);
+    }
+  }, []);
+
+  const scrollToPage = (index: number) => {
+    if (scrollRef.current) {
+      const cardWidth = scrollRef.current.offsetWidth / 4;
+      scrollRef.current.scrollTo({
+        left: index * cardWidth * 4,
+        behavior: "smooth",
+      });
+      setActiveIndex(index);
+    }
+  };
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen flex flex-col">
+      {/* Hero Section - Gentle Monster Style */}
+      <section className="w-full h-screen max-h-[1080px] flex flex-col items-center justify-center relative">
+        <div className="text-center px-6">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl tracking-widest mb-6 gm-heading-wide">
+            SHAPE OF MILK
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-sm md:text-base text-muted-foreground tracking-widest uppercase mb-12">
+            Designer Hat Accessories
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/store"
+            className="inline-flex items-center gap-3 text-sm tracking-widest uppercase gm-heading gm-transition hover:opacity-50"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Enter Store
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
-      </main>
+      </section>
+
+      {/* New Arrival Section */}
+      <section className="w-full px-6 lg:px-10 py-20 lg:py-32 border-t">
+        <div className="w-full max-w-[1920px]">
+          {/* Section Header - Minimal */}
+          <div className="flex items-baseline justify-between mb-12 lg:mb-16">
+            <h2 className="text-sm tracking-widest uppercase">
+              New Arrival
+            </h2>
+            <Link
+              href="/store"
+              className="text-xs tracking-wide text-muted-foreground gm-transition hover:opacity-50"
+            >
+              View All
+            </Link>
+          </div>
+
+          {/* Product Grid - 4 columns */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+              <Link
+                key={i}
+                href="/store"
+                className="gm-product-card block"
+              >
+                {/* Product Image */}
+                <div className="relative aspect-[4/5] bg-secondary mb-3 lg:mb-4 overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-muted-foreground text-xs lg:text-sm">
+                      Product {i}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Product Info - Minimal */}
+                <div className="flex justify-between items-start">
+                  <div>
+                    <p className="text-xs tracking-wide uppercase">
+                      Milk Hat {i.toString().padStart(2, '0')}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      ¥{1299 + i * 100}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* View All Button */}
+          <div className="text-center mt-12 lg:mt-16">
+            <Link
+              href="/store"
+              className="inline-flex items-center gap-2 text-sm tracking-wide gm-transition hover:opacity-50"
+            >
+              View All Products
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Brand Statement */}
+      <section className="w-full px-6 lg:px-10 py-20 lg:py-32 border-t bg-secondary/30">
+        <div className="max-w-[800px] mx-auto text-center">
+          <h2 className="text-2xl lg:text-3xl tracking-widest mb-6 gm-heading-wide">
+            Crafted for the Bold
+          </h2>
+          <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mx-auto">
+            Each piece is meticulously crafted to become an extension of your identity.
+            Experience the intersection of traditional craftsmanship and contemporary design.
+          </p>
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2 text-sm tracking-wide mt-8 gm-transition hover:opacity-50"
+          >
+            Our Story
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Best Sellers Section */}
+      <section className="w-full px-6 lg:px-10 py-20 lg:py-32 border-t">
+        <div className="w-full max-w-[1920px]">
+          {/* Section Header */}
+          <div className="flex items-baseline justify-between mb-8 lg:mb-12">
+            <h2 className="text-sm tracking-widest uppercase">
+              Best Sellers
+            </h2>
+            <Link
+              href="/store"
+              className="text-xs tracking-wide text-muted-foreground gm-transition hover:opacity-50"
+            >
+              View All
+            </Link>
+          </div>
+
+          {/* Carousel Container */}
+          <div className="relative">
+            {/* Scrollable Product Row */}
+            <div
+              ref={scrollRef}
+              className="flex gap-4 lg:gap-6 overflow-x-auto scrollbar-hide pb-8"
+            >
+              {products.slice(0, 12).map((product) => (
+                <Link
+                  key={product.id}
+                  href="/store"
+                  className="gm-product-card block flex-shrink-0 w-[220px] lg:w-[280px]"
+                >
+                  {/* Product Image */}
+                  <div className="relative aspect-[4/5] bg-secondary mb-3 lg:mb-4 overflow-hidden">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="text-muted-foreground text-xs lg:text-sm">
+                        {product.name}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Product Info */}
+                  <div>
+                    <p className="text-xs tracking-wide uppercase">
+                      {product.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      ¥{product.price}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {/* Dots Pagination */}
+            <div className="flex items-center justify-center gap-3 mt-6">
+              {[0, 1, 2].map((index) => (
+                <button
+                  key={index}
+                  onClick={() => scrollToPage(index)}
+                  className={cn(
+                    "w-2 h-2 rounded-full gm-transition",
+                    activeIndex === index
+                      ? "bg-foreground w-6"
+                      : "bg-border/50 hover:bg-foreground/30"
+                  )}
+                  aria-label={`Go to page ${index + 1}`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

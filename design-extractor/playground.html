@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gentle Monster Style Guide</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --color-brand-primary: #000000;
+      --color-surface-bg: #FFFFFF;
+      --color-text-primary: #000000;
+      --color-text-secondary: #333333;
+      --color-text-muted: #666666;
+      --color-border: #E5E5E5;
+      --color-hover-bg: #F5F5F5;
+      --font-family: system-ui, -apple-system, Arial, sans-serif;
+      --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: var(--color-surface-bg);
+      color: var(--color-text-primary);
+      line-height: 1.5;
+    }
+
+    /* Layout */
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 280px;
+      background: #fafafa;
+      border-right: 1px solid var(--color-border);
+      padding: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .main { flex: 1; padding: 40px; }
+
+    /* Sidebar */
+    .sidebar h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; color: var(--color-text-muted); }
+    .sidebar-section { margin-bottom: 32px; }
+    .color-picker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .color-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      border: 1px solid var(--color-border);
+      cursor: pointer;
+    }
+    .mode-toggle {
+      display: flex;
+      gap: 8px;
+    }
+    .mode-toggle button {
+      padding: 8px 16px;
+      border: 1px solid var(--color-border);
+      background: white;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .mode-toggle button.active {
+      background: var(--color-brand-primary);
+      color: white;
+      border-color: var(--color-brand-primary);
+    }
+
+    /* Content */
+    .section { margin-bottom: 64px; }
+    .section h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    /* Color Palette */
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; }
+    .color-item { text-align: center; }
+    .color-block { width: 100%; height: 80px; border-radius: 4px; margin-bottom: 8px; border: 1px solid var(--color-border); }
+    .color-name { font-size: 12px; font-weight: 500; }
+    .color-hex { font-size: 11px; color: var(--color-text-muted); font-family: monospace; }
+
+    /* Typography */
+    .type-sample { margin-bottom: 24px; padding: 16px; background: var(--color-hover-bg); border-radius: 4px; }
+    .type-label { font-size: 11px; color: var(--color-text-muted); margin-bottom: 4px; }
+    .type-value { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 4px; }
+
+    /* Spacing */
+    .spacing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .spacing-item { display: flex; align-items: center; gap: 16px; }
+    .spacing-bar { height: 20px; background: var(--color-brand-primary); }
+    .spacing-label { font-size: 12px; color: var(--color-text-muted); min-width: 60px; }
+
+    /* Shadows */
+    .shadow-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+    .shadow-card { padding: 24px; background: white; border-radius: 4px; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .shadow-md { box-shadow: 0 4px 6px rgba(0,0,0,0.07); }
+    .shadow-lg { box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+
+    /* Border Radius */
+    .radius-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 16px; }
+    .radius-item { text-align: center; }
+    .radius-box { width: 60px; height: 60px; background: var(--color-brand-primary); margin: 0 auto 8px; }
+    .radius-label { font-size: 11px; color: var(--color-text-muted); }
+
+    /* Opacity */
+    .opacity-grid { display: flex; gap: 24px; flex-wrap: wrap; }
+    .opacity-item { text-align: center; }
+    .opacity-box { width: 80px; height: 80px; background: var(--color-brand-primary); margin-bottom: 8px; }
+
+    /* Animations */
+    .animation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+    .animation-demo {
+      padding: 24px;
+      background: var(--color-hover-bg);
+      border-radius: 4px;
+      text-align: center;
+    }
+    .animation-box {
+      width: 60px;
+      height: 60px;
+      background: var(--color-brand-primary);
+      margin: 0 auto 16px;
+      transition: transform 0.3s var(--ease-standard);
+    }
+    .animation-demo:hover .animation-box {
+      transform: scale(1.1);
+    }
+    .animation-label { font-size: 12px; color: var(--color-text-muted); }
+
+    /* Components */
+    .component-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 32px; }
+    .component-demo {
+      border: 1px solid var(--color-border);
+      padding: 24px;
+      border-radius: 4px;
+    }
+    .demo-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .demo-logo { font-size: 14px; font-weight: 600; letter-spacing: 0.1em; }
+    .demo-menu { display: flex; gap: 24px; }
+    .demo-menu span { font-size: 13px; cursor: pointer; }
+    .demo-menu span:hover { opacity: 0.6; }
+    .demo-btn {
+      padding: 12px 24px;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      margin: 4px;
+    }
+    .demo-btn-primary { background: var(--color-brand-primary); color: white; }
+    .demo-btn-secondary { background: transparent; border: 1px solid var(--color-brand-primary); color: var(--color-brand-primary); }
+
+    /* Product Card */
+    .demo-product-card { text-align: center; }
+    .demo-product-image {
+      aspect-ratio: 4/5;
+      background: var(--color-hover-bg);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+    .demo-product-brand { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .demo-product-price { font-size: 12px; margin-top: 4px; }
+
+    /* Nav Pills */
+    .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-pill { padding: 8px 16px; font-size: 12px; border: 1px solid var(--color-border); cursor: pointer; }
+    .nav-pill:hover { background: var(--color-hover-bg); }
+    .nav-pill.active { background: var(--color-brand-primary); color: white; border-color: var(--color-brand-primary); }
+
+    /* Code Block */
+    pre {
+      background: #1a1a1a;
+      color: #f8f8f2;
+      padding: 16px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    /* Copy Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--color-brand-primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>Brand Colors</h3>
+        <div class="color-picker">
+          <div class="color-swatch" style="background: #000000" onclick="copyColor('#000000')"></div>
+          <div>
+            <div class="color-name">Primary</div>
+            <div class="color-hex">#000000</div>
+          </div>
+        </div>
+        <div class="color-picker">
+          <div class="color-swatch" style="background: #FFFFFF; border: 1px solid #E5E5E5" onclick="copyColor('#FFFFFF')"></div>
+          <div>
+            <div class="color-name">Background</div>
+            <div class="color-hex">#FFFFFF</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Mode</h3>
+        <div class="mode-toggle">
+          <button class="active">Light</button>
+          <button onclick="alert('Dark mode would apply here')">Dark</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Quick Copy</h3>
+        <pre>--color-primary: #000000;
+--font-family: system-ui, sans-serif;</pre>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Overview -->
+      <div class="section">
+        <h2>Overview</h2>
+        <p style="font-size: 18px; line-height: 1.6; max-width: 600px;">
+          <strong>GENTLE MONSTER</strong> — A luxury eyewear and accessories brand.
+          Characterized by minimalist black-and-white aesthetics, generous white space,
+          and image-forward design philosophy.
+        </p>
+      </div>
+
+      <!-- Color Palette -->
+      <div class="section">
+        <h2>Color Palette</h2>
+        <div class="color-grid">
+          <div class="color-item">
+            <div class="color-block" style="background: #000000"></div>
+            <div class="color-name">Primary</div>
+            <div class="color-hex">#000000</div>
+          </div>
+          <div class="color-item">
+            <div class="color-block" style="background: #FFFFFF; border: 1px solid #E5E5E5"></div>
+            <div class="color-name">Background</div>
+            <div class="color-hex">#FFFFFF</div>
+          </div>
+          <div class="color-item">
+            <div class="color-block" style="background: #333333"></div>
+            <div class="color-name">Secondary</div>
+            <div class="color-hex">#333333</div>
+          </div>
+          <div class="color-item">
+            <div class="color-block" style="background: #666666"></div>
+            <div class="color-name">Muted</div>
+            <div class="color-hex">#666666</div>
+          </div>
+          <div class="color-item">
+            <div class="color-block" style="background: #E5E5E5"></div>
+            <div class="color-name">Border</div>
+            <div class="color-hex">#E5E5E5</div>
+          </div>
+          <div class="color-item">
+            <div class="color-block" style="background: #F5F5F5"></div>
+            <div class="color-name">Hover BG</div>
+            <div class="color-hex">#F5F5F5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="section">
+        <h2>Typography</h2>
+        <div class="type-sample">
+          <div class="type-label">Hero Title — 48px / 350</div>
+          <div style="font-size: 48px; font-weight: 350; letter-spacing: 0.05em;">GENTLE MONSTER</div>
+        </div>
+        <div class="type-sample">
+          <div class="type-label">Page Title — 32px / 400</div>
+          <div style="font-size: 32px; font-weight: 400;">Collection</div>
+        </div>
+        <div class="type-sample">
+          <div class="type-label">Menu Item — 13px / 350</div>
+          <div style="font-size: 13px; font-weight: 350;">Shop · Women · Men · About</div>
+        </div>
+        <div class="type-sample">
+          <div class="type-label">Price — 12px / 400</div>
+          <div style="font-size: 12px; font-weight: 400;">$350</div>
+        </div>
+      </div>
+
+      <!-- Spacing -->
+      <div class="section">
+        <h2>Spacing System</h2>
+        <div class="spacing-grid">
+          <div class="spacing-item">
+            <span class="spacing-label">xs 4px</span>
+            <div class="spacing-bar" style="width: 4px;"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">sm 8px</span>
+            <div class="spacing-bar" style="width: 8px;"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">md 16px</span>
+            <div class="spacing-bar" style="width: 16px;"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">lg 24px</span>
+            <div class="spacing-bar" style="width: 24px;"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">xl 32px</span>
+            <div class="spacing-bar" style="width: 32px;"></div>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">2xl 48px</span>
+            <div class="spacing-bar" style="width: 48px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shadows -->
+      <div class="section">
+        <h2>Shadows & Elevation</h2>
+        <div class="shadow-grid">
+          <div class="shadow-card shadow-sm">
+            <strong>sm</strong>
+            <pre>0 1px 2px rgba(0,0,0,0.05)</pre>
+          </div>
+          <div class="shadow-card shadow-md">
+            <strong>md</strong>
+            <pre>0 4px 6px rgba(0,0,0,0.07)</pre>
+          </div>
+          <div class="shadow-card shadow-lg">
+            <strong>lg</strong>
+            <pre>0 10px 15px rgba(0,0,0,0.1)</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Border Radius -->
+      <div class="section">
+        <h2>Border Radius</h2>
+        <div class="radius-grid">
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius: 0;"></div>
+            <div class="radius-label">none / 0px</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius: 2px;"></div>
+            <div class="radius-label">sm / 2px</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius: 4px;"></div>
+            <div class="radius-label">md / 4px</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius: 8px;"></div>
+            <div class="radius-label">lg / 8px</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opacity -->
+      <div class="section">
+        <h2>Opacity & Transparency</h2>
+        <div class="opacity-grid">
+          <div class="opacity-item">
+            <div class="opacity-box" style="opacity: 1;"></div>
+            <div class="color-hex">100%</div>
+          </div>
+          <div class="opacity-item">
+            <div class="opacity-box" style="opacity: 0.8;"></div>
+            <div class="color-hex">80% (hover)</div>
+          </div>
+          <div class="opacity-item">
+            <div class="opacity-box" style="opacity: 0.5;"></div>
+            <div class="color-hex">50% (disabled)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animations -->
+      <div class="section">
+        <h2>Animations & Transitions</h2>
+        <div class="animation-grid">
+          <div class="animation-demo">
+            <div class="animation-box"></div>
+            <div class="animation-label">Scale 1.1 on hover<br>300ms ease</div>
+          </div>
+          <div class="animation-demo">
+            <div class="animation-box" style="transition: opacity 0.2s;"></div>
+            <div class="animation-label">Opacity 0.5 on hover<br>200ms ease</div>
+          </div>
+          <div class="animation-demo">
+            <div class="animation-box" style="transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+            <div class="animation-label">Transform<br>cubic-bezier(0.4, 0, 0.2, 1)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Components -->
+      <div class="section">
+        <h2>Component Styles</h2>
+        <div class="component-grid">
+          <!-- Navigation -->
+          <div class="component-demo">
+            <div class="demo-nav">
+              <div class="demo-logo">GENTLE MONSTER</div>
+              <div class="demo-menu">
+                <span>Shop</span>
+                <span>Women</span>
+                <span>Men</span>
+              </div>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-top: 12px;">Navigation — Sticky, transparent → white on scroll</p>
+          </div>
+
+          <!-- Buttons -->
+          <div class="component-demo">
+            <button class="demo-btn demo-btn-primary">Primary Button</button>
+            <button class="demo-btn demo-btn-secondary">Secondary Button</button>
+            <p style="font-size: 12px; color: #666; margin-top: 12px;">Buttons — 44px height, minimal style</p>
+          </div>
+
+          <!-- Product Card -->
+          <div class="component-demo">
+            <div class="demo-product-card">
+              <div class="demo-product-image">Product Image</div>
+              <div class="demo-product-brand">GENTLE MONSTER</div>
+              <div class="demo-product-price">$350</div>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-top: 12px;">Product Card — 4:5 ratio, minimal info</p>
+          </div>
+
+          <!-- Nav Pills -->
+          <div class="component-demo">
+            <div class="nav-pills">
+              <div class="nav-pill active">All</div>
+              <div class="nav-pill">Eyewear</div>
+              <div class="nav-pill">Sunglasses</div>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-top: 12px;">Filter Pills — minimal border style</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    function copyColor(hex) {
+      navigator.clipboard.writeText(hex);
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1500);
+    }
+  </script>
+</body>
+</html>

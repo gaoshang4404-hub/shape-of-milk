@@ -1,0 +1,33 @@
+{
+  "url": "https://www.gentlemonster.com/int/en",
+  "extractedAt": "2026-04-20T18:04:19.700Z",
+  "cssVars": {},
+  "transitions": [],
+  "keyframesCount": 0,
+  "fonts": {
+    "fontFaces": [
+      {
+        "family": "ABCFavorit",
+        "src": "url(\"https://web-resource.gentlemonster.com/assets/fonts/ABCFavorit/ABCFavorit-Book.woff2\") format(\"woff2\"), url(\"https://web-resource.gentlemonster.com/assets/fonts/ABCFavorit/ABCFavorit-Book.woff\") format(\"woff\"), url(\"https://web-resource.gentlemonster.com/assets/fonts/ABCFavorit/ABCFavorit-Book.otf\") format(\"opentype\")",
+        "weight": "350",
+        "style": ""
+      }
+    ],
+    "usedFamilies": [
+      "ABCFavorit, system-ui, -apple-system, Arial, sans-serif"
+    ],
+    "googleFontsUrls": []
+  },
+  "animLibs": {
+    "gsap": false,
+    "lottie": false,
+    "framerMotion": false,
+    "animejs": false,
+    "velocity": false,
+    "threejs": false,
+    "particles": false
+  },
+  "components": {
+    "stickyElements": []
+  }
+}
