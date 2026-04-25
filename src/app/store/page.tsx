@@ -2,13 +2,14 @@
 
 import { Suspense, useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { Play } from "lucide-react";
 import { products, Product } from "@/lib/data/products";
 import { cn } from "@/lib/utils";
 
 function ProductCard({ product }: { product: Product }) {
   return (
-    <div className="gm-product-card">
+    <Link href={`/store/product/${product.id}`} className="gm-product-card block">
       {/* Product Image */}
       <div className="relative aspect-[4/5] bg-secondary mb-3 lg:mb-4 overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center">
@@ -37,7 +38,7 @@ function ProductCard({ product }: { product: Product }) {
           </p>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 

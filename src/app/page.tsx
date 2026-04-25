@@ -77,17 +77,17 @@ export default function Home() {
 
           {/* Product Grid - 4 columns */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+            {products.slice(0, 8).map((product) => (
               <Link
-                key={i}
-                href="/store"
+                key={product.id}
+                href={`/store/product/${product.id}`}
                 className="gm-product-card block"
               >
                 {/* Product Image */}
                 <div className="relative aspect-[4/5] bg-secondary mb-3 lg:mb-4 overflow-hidden">
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="text-muted-foreground text-xs lg:text-sm">
-                      Product {i}
+                      {product.name}
                     </span>
                   </div>
                 </div>
@@ -96,10 +96,10 @@ export default function Home() {
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="text-xs tracking-wide uppercase">
-                      Milk Hat {i.toString().padStart(2, '0')}
+                      {product.name}
                     </p>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      ¥{1299 + i * 100}
+                      ¥{product.price}
                     </p>
                   </div>
                 </div>
@@ -166,7 +166,7 @@ export default function Home() {
               {products.slice(0, 12).map((product) => (
                 <Link
                   key={product.id}
-                  href="/store"
+                  href={`/store/product/${product.id}`}
                   className="gm-product-card block flex-shrink-0 w-[220px] lg:w-[280px]"
                 >
                   {/* Product Image */}
