@@ -85,11 +85,12 @@ export default function Home() {
               >
                 {/* Product Image */}
                 <div className="relative aspect-[4/5] bg-secondary mb-3 lg:mb-4 overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-muted-foreground text-xs lg:text-sm">
-                      {product.name}
-                    </span>
-                  </div>
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
                 </div>
 
                 {/* Product Info - Minimal */}
@@ -171,11 +172,12 @@ export default function Home() {
                 >
                   {/* Product Image */}
                   <div className="relative aspect-[4/5] bg-secondary mb-3 lg:mb-4 overflow-hidden">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-muted-foreground text-xs lg:text-sm">
-                        {product.name}
-                      </span>
-                    </div>
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
                   </div>
 
                   {/* Product Info */}

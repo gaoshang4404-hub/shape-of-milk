@@ -47,19 +47,24 @@ export default function ArchivePage() {
         </p>
       </div>
 
-      {/* Archive Grid - 4*3 */}
-      <div className="w-full max-w-[1920px]">
+      {/* Archive Grid - 4*4 with border grid */}
+      <div className="w-full max-w-[1920px] px-6 lg:px-10 py-8 lg:py-12">
         <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l">
           {archiveProducts.map((product) => (
             <Link
               key={product.id}
               href="/archive"
-              className="relative aspect-[3/4] bg-secondary border-r border-b border-border/30 overflow-hidden"
+              className="gm-product-card relative aspect-[3/4] bg-secondary border-r border-b border-border/30 overflow-hidden"
             >
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-muted-foreground text-xs lg:text-sm">
-                  {product.name}
-                </span>
+              <img
+                src={product.image}
+                alt={product.name}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover object-top"
+              />
+              {/* Product Info Overlay */}
+              <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/50 to-transparent">
+                <p className="text-xs tracking-wide uppercase text-white">{product.name}</p>
               </div>
             </Link>
           ))}

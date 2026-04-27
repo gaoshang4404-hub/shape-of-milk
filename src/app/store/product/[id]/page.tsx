@@ -53,11 +53,12 @@ function SimilarProducts({ currentProductId }: { currentProductId: string }) {
               className="gm-product-card block"
             >
               <div className="relative aspect-[4/5] bg-secondary mb-3 lg:mb-4 overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-muted-foreground text-xs lg:text-sm">
-                    {product.name}
-                  </span>
-                </div>
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
               </div>
               <div>
                 <p className="text-xs tracking-wide uppercase">
@@ -123,32 +124,28 @@ export default function ProductDetailPage() {
     );
   }
 
-  const productImages = Array.from({ length: 6 }, (_, i) => ({
-    id: i + 1,
-    label: `${product.name} - ${i + 1}`,
-  }));
-
   return (
     <div className="min-h-screen pt-14 lg:pt-16">
       {/* Layout: Images | Info Panel, aligned right with cart */}
       <div className="lg:flex lg:h-[calc(100vh-4rem)] lg:justify-end">
-        {/* Left: Scrollable Images (~50% width) */}
+        {/* Center: Scrollable Images (~50% width) */}
         <div
           ref={scrollContainerRef}
           className="lg:w-[50%] lg:h-full lg:overflow-y-auto lg:overflow-x-hidden image-scroll-container"
         >
           <div className="mx-auto px-6 lg:px-10 max-w-[800px]">
-            {productImages.map((img, index) => (
+            {[0, 1, 2, 3, 4, 5].map((index) => (
               <div
-                key={img.id}
+                key={index}
                 ref={index === 5 ? lastImageRef : null}
                 className="relative aspect-[4/5] bg-secondary mb-1 overflow-hidden"
               >
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-muted-foreground text-sm lg:text-base">
-                    {img.label}
-                  </span>
-                </div>
+                <img
+                  src={product.image}
+                  alt={`${product.name} - ${index + 1}`}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
               </div>
             ))}
           </div>
