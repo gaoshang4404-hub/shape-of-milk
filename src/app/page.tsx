@@ -3,8 +3,9 @@
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { products } from "@/lib/data/products";
+import { products, homeNewProducts } from "@/lib/data/products";
 import { cn } from "@/lib/utils";
+import { Price } from "@/components/shared/currency-provider";
 
 export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -77,7 +78,7 @@ export default function Home() {
 
           {/* Product Grid - 4 columns */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-            {products.slice(0, 8).map((product) => (
+            {homeNewProducts.map((product) => (
               <Link
                 key={product.id}
                 href={`/store/product/${product.id}`}
@@ -89,7 +90,7 @@ export default function Home() {
                     src={product.image}
                     alt={product.name}
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover object-top"
                   />
                 </div>
 
@@ -99,9 +100,10 @@ export default function Home() {
                     <p className="text-xs tracking-wide uppercase">
                       {product.name}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      ¥{product.price}
-                    </p>
+                    <Price
+                      value={product.price}
+                      className="text-xs text-muted-foreground mt-0.5 block"
+                    />
                   </div>
                 </div>
               </Link>
@@ -176,7 +178,7 @@ export default function Home() {
                       src={product.image}
                       alt={product.name}
                       loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover"
+                      className="absolute inset-0 w-full h-full object-cover object-top"
                     />
                   </div>
 
@@ -185,9 +187,10 @@ export default function Home() {
                     <p className="text-xs tracking-wide uppercase">
                       {product.name}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      ¥{product.price}
-                    </p>
+                    <Price
+                      value={product.price}
+                      className="text-xs text-muted-foreground mt-0.5 block"
+                    />
                   </div>
                 </Link>
               ))}

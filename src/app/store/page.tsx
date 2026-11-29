@@ -1,11 +1,81 @@
 "use client";
 
-import { Suspense, useState, useMemo } from "react";
+import { Suspense, useState, useMemo, useRef, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Play } from "lucide-react";
+import { Play, ChevronDown } from "lucide-react";
 import { products, Product } from "@/lib/data/products";
 import { cn } from "@/lib/utils";
+import { Price } from "@/components/shared/currency-provider";
+
+// Filter dropdown options
+const FILTER_OPTIONS = {
+  color: [
+    "Beige",
+    "Camel",
+    "Grey",
+    "Black",
+    "White",
+    "Red",
+    "Pink",
+    "Brown",
+    "Multicolour",
+    "Navy",
+  ],
+  material: ["Natural Fibres", "Woven & Straw", "Synthetic"],
+  shape: [
+    "Baseball Cap",
+    "Bucket Hat",
+    "Newsboy Cap",
+    "Sculptural Hat",
+    "Beanie",
+    "Floppy Hat",
+    "Boater",
+  ],
+  lifestyle: [
+    "Active & Sporty",
+    "Everyday & City",
+    "Holiday & Getaway",
+    "Play & Experiment",
+  ],
+} as const;
+
+type FilterKey = keyof typeof FILTER_OPTIONS;
+
+// Swatch colors for the Color filter dropdown
+const COLOR_SWATCHES: Record<string, string> = {
+  Beige: "#D9C6A5",
+  Camel: "#C19A6B",
+  Grey: "#9E9E9E",
+  Black: "#000000",
+  White: "#FFFFFF",
+  Red: "#D32F2F",
+  Pink: "#EEA9C6",
+  Brown: "#795548",
+  Navy: "#1F3A5F",
+};
+
+function renderColorSwatch(opt: string) {
+  if (opt === "Multicolour") {
+    return (
+      <span
+        className="w-3 h-3 rounded-full border border-border/60 shrink-0"
+        style={{
+          backgroundImage:
+            "conic-gradient(#e53935, #ffb300, #43a047, #1e88e5, #8e24aa, #e53935)",
+        }}
+      />
+    );
+  }
+  const c = COLOR_SWATCHES[opt];
+  if (!c) return null;
+  return (
+    <span
+      className="w-3 h-3 rounded-full border border-border/60 shrink-0"
+      style={{ backgroundColor: c }}
+    />
+  );
+}
 
 function ProductCard({ product }: { product: Product }) {
   return (
@@ -34,9 +104,10 @@ function ProductCard({ product }: { product: Product }) {
       <div className="flex justify-between items-start">
         <div>
           <p className="text-xs tracking-wide uppercase">{product.name}</p>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            ¥{product.price}
-          </p>
+          <Price
+            value={product.price}
+            className="text-xs text-muted-foreground mt-0.5 block"
+          />
         </div>
       </div>
     </Link>
@@ -46,25 +117,120 @@ function ProductCard({ product }: { product: Product }) {
 function StoreContent() {
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get("search") || "";
-  const [styleFilter, setStyleFilter] = useState("all");
-  const [sceneFilter, setSceneFilter] = useState("all");
+  const [newFilter, setNewFilter] = useState(false);
+  const [accessoriesFilter, setAccessoriesFilter] = useState(false);
+  const [filters, setFilters] = useState<Record<FilterKey, string | null>>({
+    color: null,
+    material: null,
+    shape: null,
+    lifestyle: null,
+  });
+  const [openDropdown, setOpenDropdown] = useState<FilterKey | null>(null);
   const [visibleCount, setVisibleCount] = useState(8);
+  const filterBarRef = useRef<HTMLDivElement>(null);
+
+  // Close any open dropdown when clicking outside the filter bar
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        filterBarRef.current &&
+        !filterBarRef.current.contains(e.target as Node)
+      ) {
+        setOpenDropdown(null);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
-      const styleMatch =
-        styleFilter === "all" || product.style === styleFilter;
-      const sceneMatch = sceneFilter === "all" || product.scene === sceneFilter;
+      if (newFilter && !product.isNew) return false;
+      if (accessoriesFilter && product.category !== "accessory") return false;
+      if (filters.color) {
+        const productColors = product.colors ?? [product.color];
+        if (!productColors.some((c) => c === filters.color)) return false;
+      }
+      if (filters.material && product.material !== filters.material)
+        return false;
+      if (filters.shape && product.shape !== filters.shape) return false;
+      if (
+        filters.lifestyle &&
+        !product.lifestyle.includes(
+          filters.lifestyle as (typeof product.lifestyle)[number]
+        )
+      )
+        return false;
+      const q = searchQuery.toLowerCase();
       const searchMatch =
         !searchQuery ||
-        product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        product.description?.toLowerCase().includes(searchQuery.toLowerCase());
-      return styleMatch && sceneMatch && searchMatch;
+        product.name.toLowerCase().includes(q) ||
+        product.nameCn.toLowerCase().includes(q) ||
+        product.description?.toLowerCase().includes(q);
+      return searchMatch;
     });
-  }, [styleFilter, sceneFilter, searchQuery]);
+  }, [newFilter, accessoriesFilter, filters, searchQuery]);
 
   const handleMore = () => {
     setVisibleCount((prev) => prev + 8);
+  };
+
+  const renderDropdown = (key: FilterKey, label: string) => {
+    const value = filters[key];
+    const isOpen = openDropdown === key;
+    return (
+      <div className="relative">
+        <button
+          onClick={() => setOpenDropdown(isOpen ? null : key)}
+          className={cn(
+            "flex items-center gap-1 px-3 lg:px-4 py-1.5 text-xs tracking-wide uppercase border border-transparent rounded-full gm-transition",
+            value
+              ? "border-foreground bg-foreground text-white"
+              : "border-border/50 hover:border-foreground/30"
+          )}
+        >
+          {value || label}
+          <ChevronDown
+            className={cn("w-3 h-3 gm-transition", isOpen && "rotate-180")}
+          />
+        </button>
+        {isOpen && (
+          <div className="absolute left-0 top-full mt-2 z-50 min-w-[160px] bg-white border border-border rounded-2xl shadow-sm py-1 overflow-hidden">
+            <button
+              onClick={() => {
+                setFilters((f) => ({ ...f, [key]: null }));
+                setOpenDropdown(null);
+              }}
+              className={cn(
+                "flex items-center gap-2 w-full text-left px-4 py-2 text-xs tracking-wide uppercase gm-transition",
+                !value ? "bg-foreground text-white" : "hover:bg-secondary"
+              )}
+            >
+              {key === "color" && <span className="w-3 h-3 shrink-0" />}
+              All
+            </button>
+            {FILTER_OPTIONS[key].map((opt) => (
+              <button
+                key={opt}
+                onClick={() => {
+                  setFilters((f) => ({ ...f, [key]: opt }));
+                  setOpenDropdown(null);
+                }}
+                className={cn(
+                  "flex items-center gap-2 w-full text-left px-4 py-2 text-xs tracking-wide uppercase gm-transition",
+                  value === opt
+                    ? "bg-foreground text-white"
+                    : "hover:bg-secondary"
+                )}
+              >
+                {key === "color" && renderColorSwatch(opt)}
+                {opt}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
   };
 
   return (
@@ -79,62 +245,47 @@ function StoreContent() {
       )}
 
       {/* Filters - Sub Navigation */}
-      <div className="sticky top-14 lg:top-16 z-40 bg-white/95 backdrop-blur-md border-b border-border">
+      <div
+        ref={filterBarRef}
+        className="sticky top-14 lg:top-16 z-40 bg-white/95 backdrop-blur-md border-b border-border"
+      >
         <div className="px-6 lg:px-10 py-3 lg:py-4">
           <div className="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-4">
-            {/* Style Buttons */}
+            {/* New / Accessories */}
             <div className="flex items-center gap-2 lg:gap-3">
               <button
-                onClick={() => setStyleFilter("classic")}
+                onClick={() => setNewFilter((v) => !v)}
                 className={cn(
                   "px-3 lg:px-4 py-1.5 text-xs tracking-wide uppercase border border-transparent rounded-full gm-transition",
-                  styleFilter === "classic"
+                  newFilter
                     ? "border-foreground bg-foreground text-white"
                     : "border-border/50 hover:border-foreground/30"
                 )}
               >
-                Classic
+                New
               </button>
               <button
-                onClick={() => setStyleFilter("experimental")}
+                onClick={() => setAccessoriesFilter((v) => !v)}
                 className={cn(
                   "px-3 lg:px-4 py-1.5 text-xs tracking-wide uppercase border border-transparent rounded-full gm-transition",
-                  styleFilter === "experimental"
+                  accessoriesFilter
                     ? "border-foreground bg-foreground text-white"
                     : "border-border/50 hover:border-foreground/30"
                 )}
               >
-                Experimental
+                Accessories
               </button>
             </div>
 
             {/* Divider */}
             <div className="hidden lg:block w-px h-4 bg-border" />
 
-            {/* Scene Buttons */}
-            <div className="flex items-center gap-2 lg:gap-3">
-              <button
-                onClick={() => setSceneFilter("daily")}
-                className={cn(
-                  "px-3 lg:px-4 py-1.5 text-xs tracking-wide uppercase border border-transparent rounded-full gm-transition",
-                  sceneFilter === "daily"
-                    ? "border-foreground bg-foreground text-white"
-                    : "border-border/50 hover:border-foreground/30"
-                )}
-              >
-                Daily
-              </button>
-              <button
-                onClick={() => setSceneFilter("special")}
-                className={cn(
-                  "px-3 lg:px-4 py-1.5 text-xs tracking-wide uppercase border border-transparent rounded-full gm-transition",
-                  sceneFilter === "special"
-                    ? "border-foreground bg-foreground text-white"
-                    : "border-border/50 hover:border-foreground/30"
-                )}
-              >
-                Special
-              </button>
+            {/* Dropdown Filters */}
+            <div className="flex flex-wrap items-center gap-2 lg:gap-3">
+              {renderDropdown("color", "Color")}
+              {renderDropdown("material", "Material")}
+              {renderDropdown("shape", "Shape")}
+              {renderDropdown("lifestyle", "Lifestyle")}
             </div>
 
             {/* Product Count - Right Aligned */}

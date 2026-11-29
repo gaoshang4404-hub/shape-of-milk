@@ -10,6 +10,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { products, Product } from "@/lib/data/products";
+import { Price } from "@/components/shared/currency-provider";
 import { cn } from "@/lib/utils";
 
 const faceTypes = [
@@ -96,7 +97,7 @@ export function ExploreDrawer({
                     {selectedProduct.description}
                   </p>
                 </div>
-                <span className="text-sm">¥{selectedProduct.price}</span>
+                <Price value={selectedProduct.price} className="text-sm" />
               </div>
             )}
           </div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { ExploreDrawer } from "@/components/shared/explore-drawer";
 import { products, Product } from "@/lib/data/products";
+import { Price } from "@/components/shared/currency-provider";
 
 export default function ExplorePage() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -49,9 +50,10 @@ export default function ExplorePage() {
               <div className="flex justify-between items-start mb-3">
                 <div>
                   <p className="text-xs tracking-wide uppercase">{product.name}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    ¥{product.price}
-                  </p>
+                  <Price
+                    value={product.price}
+                    className="text-xs text-muted-foreground mt-0.5 block"
+                  />
                 </div>
               </div>
 

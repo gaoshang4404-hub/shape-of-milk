@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Code local config
+/.claude/
+
+# Raw product image source (3.8GB photoshoot originals — too large for the repo)
+/SOM产品图/

@@ -4,14 +4,14 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Sparkles, ChevronDown, ChevronUp } from "lucide-react";
-import { products } from "@/lib/data/products";
+import { products, COLOR_HEX, ProductColor } from "@/lib/data/products";
+import { Price } from "@/components/shared/currency-provider";
+import { useCart } from "@/components/shared/cart-provider";
 import { cn } from "@/lib/utils";
 import { ExploreDrawer } from "@/components/shared/explore-drawer";
 
-const colors = [
-  { id: "black", name: "Black", hex: "#000000" },
-  { id: "white", name: "White", hex: "#FFFFFF" },
-];
+const MULTICOLOUR_GRADIENT =
+  "conic-gradient(#e53935, #ffb300, #43a047, #1e88e5, #8e24aa, #e53935)";
 
 function Accordion({ title, children }: { title: string; children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -64,9 +64,10 @@ function SimilarProducts({ currentProductId }: { currentProductId: string }) {
                 <p className="text-xs tracking-wide uppercase">
                   {product.name}
                 </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  ¥{product.price}
-                </p>
+                <Price
+                  value={product.price}
+                  className="text-xs text-muted-foreground mt-0.5 block"
+                />
               </div>
             </Link>
           ))}
@@ -81,9 +82,30 @@ export default function ProductDetailPage() {
   const productId = params.id as string;
   const product = products.find((p) => p.id === productId);
 
-  const [selectedColor, setSelectedColor] = useState(colors[0].id);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(true);
+
+  const { addItem, setOpen: setCartOpen } = useCart();
+  const availableColors: ProductColor[] =
+    product?.colors ?? (product ? [product.color] : []);
+  const [selectedColor, setSelectedColor] = useState<ProductColor | undefined>(
+    product?.color
+  );
+  const [added, setAdded] = useState(false);
+
+  // Reset the chosen colour when navigating to a different product.
+  useEffect(() => {
+    if (product) setSelectedColor(product.color);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?.id]);
+
+  const handleAddToBag = () => {
+    if (!product || !selectedColor) return;
+    addItem(product.id, selectedColor);
+    setCartOpen(true);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1500);
+  };
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const lastImageRef = useRef<HTMLDivElement>(null);
@@ -175,34 +197,43 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Price */}
-            <p className="text-sm mb-6">¥{product.price}</p>
+            <Price value={product.price} className="text-sm mb-6 block" />
 
-            {/* Color Selection */}
+            {/* Color */}
             <div className="mb-6">
               <p className="text-xs text-muted-foreground tracking-wide uppercase mb-3">
-                Color: {colors.find((c) => c.id === selectedColor)?.name}
+                Color: {selectedColor}
               </p>
               <div className="flex gap-3">
-                {colors.map((color) => (
+                {availableColors.map((c) => (
                   <button
-                    key={color.id}
-                    onClick={() => setSelectedColor(color.id)}
+                    key={c}
+                    type="button"
+                    onClick={() => setSelectedColor(c)}
+                    aria-label={c}
+                    aria-pressed={selectedColor === c}
                     className={cn(
                       "w-8 h-8 rounded-full border-2 gm-transition",
-                      selectedColor === color.id
-                        ? "border-foreground"
-                        : "border-transparent"
+                      c === "White" ? "border-black/15" : "border-transparent",
+                      selectedColor === c &&
+                        "ring-1 ring-foreground ring-offset-2 ring-offset-background"
                     )}
-                    style={{ backgroundColor: color.hex }}
-                    aria-label={color.name}
+                    style={
+                      c === "Multicolour"
+                        ? { backgroundImage: MULTICOLOUR_GRADIENT }
+                        : { backgroundColor: COLOR_HEX[c] }
+                    }
                   />
                 ))}
               </div>
             </div>
 
             {/* Add to Bag Button */}
-            <button className="w-full py-4 bg-foreground text-background text-xs tracking-wide uppercase rounded-full hover:opacity-80 gm-transition mb-8">
-              Add to Bag
+            <button
+              onClick={handleAddToBag}
+              className="w-full py-4 bg-foreground text-background text-xs tracking-wide uppercase rounded-full hover:opacity-80 gm-transition mb-8"
+            >
+              {added ? "Added to Bag ✓" : "Add to Bag"}
             </button>
 
             {/* Accordions */}
@@ -225,9 +256,39 @@ export default function ProductDetailPage() {
       <SimilarProducts currentProductId={product.id} />
 
       {/* Mobile: Bottom sticky bar for Add to Bag */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white p-4 z-40">
-        <button className="w-full py-4 bg-foreground text-background text-xs tracking-wide uppercase rounded-full">
-          Add to Bag
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t p-4 z-40">
+        {availableColors.length > 1 && (
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-xs text-muted-foreground tracking-wide uppercase mr-1">
+              {selectedColor}
+            </span>
+            {availableColors.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setSelectedColor(c)}
+                aria-label={c}
+                aria-pressed={selectedColor === c}
+                className={cn(
+                  "w-6 h-6 rounded-full border-2 gm-transition",
+                  c === "White" ? "border-black/15" : "border-transparent",
+                  selectedColor === c &&
+                    "ring-1 ring-foreground ring-offset-2 ring-offset-background"
+                )}
+                style={
+                  c === "Multicolour"
+                    ? { backgroundImage: MULTICOLOUR_GRADIENT }
+                    : { backgroundColor: COLOR_HEX[c] }
+                }
+              />
+            ))}
+          </div>
+        )}
+        <button
+          onClick={handleAddToBag}
+          className="w-full py-4 bg-foreground text-background text-xs tracking-wide uppercase rounded-full"
+        >
+          {added ? "Added to Bag ✓" : "Add to Bag"}
         </button>
       </div>
 

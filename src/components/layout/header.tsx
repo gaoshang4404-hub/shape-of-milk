@@ -3,9 +3,11 @@
 import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ShoppingBag, Search, Menu, X, User } from "lucide-react";
+import { Search, Menu, X, User } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { CurrencySelect } from "@/components/shared/currency-provider";
+import { CartButton } from "@/components/shared/cart-provider";
 
 const allNavLinks = [
   { href: "/store", label: "Store" },
@@ -85,6 +87,7 @@ export function Header() {
 
           {/* Right Icons */}
           <div className="flex items-center gap-1">
+            <CurrencySelect />
             <button
               onClick={() => setSearchOpen(!searchOpen)}
               className="p-2 gm-transition hover:opacity-50"
@@ -98,12 +101,7 @@ export function Header() {
             >
               <User className="w-5 h-5" strokeWidth={1.5} />
             </button>
-            <button
-              className="p-2 gm-transition hover:opacity-50"
-              aria-label="Cart"
-            >
-              <ShoppingBag className="w-5 h-5" strokeWidth={1.5} />
-            </button>
+            <CartButton />
           </div>
         </div>
 

@@ -1,0 +1,326 @@
+{
+  "primitives": {
+    "color": {
+      "base": {
+        "white": { "value": "#FFFFFF", "type": "color" },
+        "black": { "value": "#000000", "type": "color" }
+      },
+      "neutral": {
+        "50": { "value": "#F5F5F5", "type": "color" },
+        "200": { "value": "#E5E5E5", "type": "color" },
+        "400": { "value": "#CCCCCC", "type": "color" },
+        "500": { "value": "#999999", "type": "color" },
+        "600": { "value": "#666666", "type": "color" },
+        "700": { "value": "#333333", "type": "color" },
+        "800": { "value": "#1A1A1A", "type": "color" },
+        "900": { "value": "#111111", "type": "color" }
+      },
+      "red": {
+        "400": { "value": "#EF4444", "type": "color" },
+        "500": { "value": "#D32F2F", "type": "color" }
+      }
+    }
+  },
+
+  "theme/light": {
+    "color": {
+      "background": { "value": "{color.base.white}", "type": "color" },
+      "foreground": { "value": "{color.base.black}", "type": "color" },
+      "card": { "value": "{color.base.white}", "type": "color" },
+      "cardForeground": { "value": "{color.base.black}", "type": "color" },
+      "popover": { "value": "{color.base.white}", "type": "color" },
+      "popoverForeground": { "value": "{color.base.black}", "type": "color" },
+      "primary": { "value": "{color.base.black}", "type": "color" },
+      "primaryForeground": { "value": "{color.base.white}", "type": "color" },
+      "secondary": { "value": "{color.neutral.50}", "type": "color" },
+      "secondaryForeground": { "value": "{color.base.black}", "type": "color" },
+      "muted": { "value": "{color.neutral.50}", "type": "color" },
+      "mutedForeground": { "value": "{color.neutral.600}", "type": "color" },
+      "accent": { "value": "{color.neutral.50}", "type": "color" },
+      "accentForeground": { "value": "{color.base.black}", "type": "color" },
+      "destructive": { "value": "{color.red.500}", "type": "color" },
+      "border": { "value": "{color.neutral.200}", "type": "color" },
+      "input": { "value": "{color.neutral.200}", "type": "color" },
+      "ring": { "value": "{color.base.black}", "type": "color" },
+      "chart1": { "value": "{color.base.black}", "type": "color" },
+      "chart2": { "value": "{color.neutral.700}", "type": "color" },
+      "chart3": { "value": "{color.neutral.600}", "type": "color" },
+      "chart4": { "value": "{color.neutral.500}", "type": "color" },
+      "chart5": { "value": "{color.neutral.400}", "type": "color" }
+    }
+  },
+
+  "theme/dark": {
+    "color": {
+      "background": { "value": "{color.base.black}", "type": "color" },
+      "foreground": { "value": "{color.base.white}", "type": "color" },
+      "card": { "value": "{color.neutral.900}", "type": "color" },
+      "cardForeground": { "value": "{color.base.white}", "type": "color" },
+      "popover": { "value": "{color.neutral.900}", "type": "color" },
+      "popoverForeground": { "value": "{color.base.white}", "type": "color" },
+      "primary": { "value": "{color.base.white}", "type": "color" },
+      "primaryForeground": { "value": "{color.base.black}", "type": "color" },
+      "secondary": { "value": "{color.neutral.800}", "type": "color" },
+      "secondaryForeground": { "value": "{color.base.white}", "type": "color" },
+      "muted": { "value": "{color.neutral.800}", "type": "color" },
+      "mutedForeground": { "value": "{color.neutral.500}", "type": "color" },
+      "accent": { "value": "{color.neutral.800}", "type": "color" },
+      "accentForeground": { "value": "{color.base.white}", "type": "color" },
+      "destructive": { "value": "{color.red.400}", "type": "color" },
+      "border": { "value": "{color.neutral.700}", "type": "color" },
+      "input": { "value": "{color.neutral.700}", "type": "color" },
+      "ring": { "value": "{color.base.white}", "type": "color" },
+      "chart1": { "value": "{color.base.white}", "type": "color" },
+      "chart2": { "value": "{color.neutral.400}", "type": "color" },
+      "chart3": { "value": "{color.neutral.500}", "type": "color" },
+      "chart4": { "value": "{color.neutral.600}", "type": "color" },
+      "chart5": { "value": "{color.neutral.700}", "type": "color" }
+    }
+  },
+
+  "typography": {
+    "fontFamily": {
+      "sans": { "value": "DM Sans", "type": "fontFamilies" },
+      "mono": { "value": "Geist Mono", "type": "fontFamilies" }
+    },
+    "fontWeight": {
+      "light": { "value": "300", "type": "fontWeights" },
+      "book": { "value": "350", "type": "fontWeights" },
+      "regular": { "value": "400", "type": "fontWeights" },
+      "medium": { "value": "500", "type": "fontWeights" },
+      "bold": { "value": "700", "type": "fontWeights" }
+    },
+    "fontSize": {
+      "xs": { "value": "12", "type": "fontSizes" },
+      "sm": { "value": "14", "type": "fontSizes" },
+      "base": { "value": "16", "type": "fontSizes" },
+      "lg": { "value": "18", "type": "fontSizes" },
+      "xl": { "value": "20", "type": "fontSizes" },
+      "2xl": { "value": "24", "type": "fontSizes" },
+      "3xl": { "value": "30", "type": "fontSizes" },
+      "4xl": { "value": "36", "type": "fontSizes" },
+      "5xl": { "value": "48", "type": "fontSizes" },
+      "6xl": { "value": "60", "type": "fontSizes" },
+      "7xl": { "value": "72", "type": "fontSizes" }
+    },
+    "lineHeight": {
+      "none": { "value": "100%", "type": "lineHeights" },
+      "tight": { "value": "110%", "type": "lineHeights" },
+      "snug": { "value": "125%", "type": "lineHeights" },
+      "normal": { "value": "150%", "type": "lineHeights" }
+    },
+    "letterSpacing": {
+      "normal": { "value": "0%", "type": "letterSpacing" },
+      "body": { "value": "2%", "type": "letterSpacing" },
+      "wide": { "value": "2.5%", "type": "letterSpacing" },
+      "wider": { "value": "5%", "type": "letterSpacing" },
+      "widest": { "value": "10%", "type": "letterSpacing" },
+      "ultra": { "value": "20%", "type": "letterSpacing" }
+    },
+    "style": {
+      "hero": {
+        "value": {
+          "fontFamily": "{fontFamily.sans}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.7xl}",
+          "lineHeight": "{lineHeight.tight}",
+          "letterSpacing": "{letterSpacing.wide}"
+        },
+        "type": "typography",
+        "description": "Landing hero wordmark (SHAPE OF MILK)"
+      },
+      "display": {
+        "value": {
+          "fontFamily": "{fontFamily.sans}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.5xl}",
+          "lineHeight": "{lineHeight.tight}",
+          "letterSpacing": "{letterSpacing.wide}"
+        },
+        "type": "typography",
+        "description": "Large display headings"
+      },
+      "h1": {
+        "value": {
+          "fontFamily": "{fontFamily.sans}",
+          "fontWeight": "{fontWeight.bold}",
+          "fontSize": "{fontSize.3xl}",
+          "lineHeight": "{lineHeight.snug}",
+          "letterSpacing": "{letterSpacing.widest}"
+        },
+        "type": "typography",
+        "description": "Page title, e.g. store 'All Hat'"
+      },
+      "h2": {
+        "value": {
+          "fontFamily": "{fontFamily.sans}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.2xl}",
+          "lineHeight": "{lineHeight.snug}",
+          "letterSpacing": "{letterSpacing.widest}"
+        },
+        "type": "typography",
+        "description": "Section heading"
+      },
+      "lead": {
+        "value": {
+          "fontFamily": "{fontFamily.sans}",
+          "fontWeight": "{fontWeight.book}",
+          "fontSize": "{fontSize.lg}",
+          "lineHeight": "{lineHeight.normal}",
+          "letterSpacing": "{letterSpacing.wide}"
+        },
+        "type": "typography",
+        "description": "Brand tagline / lead paragraph"
+      },
+      "body": {
+        "value": {
+          "fontFamily": "{fontFamily.sans}",
+          "fontWeight": "{fontWeight.book}",
+          "fontSize": "{fontSize.base}",
+          "lineHeight": "{lineHeight.normal}",
+          "letterSpacing": "{letterSpacing.body}"
+        },
+        "type": "typography",
+        "description": "Default body text"
+      },
+      "bodySmall": {
+        "value": {
+          "fontFamily": "{fontFamily.sans}",
+          "fontWeight": "{fontWeight.book}",
+          "fontSize": "{fontSize.sm}",
+          "lineHeight": "{lineHeight.normal}",
+          "letterSpacing": "{letterSpacing.body}"
+        },
+        "type": "typography",
+        "description": "Secondary / supporting text (most common size on site)"
+      },
+      "navLink": {
+        "value": {
+          "fontFamily": "{fontFamily.sans}",
+          "fontWeight": "{fontWeight.book}",
+          "fontSize": "{fontSize.sm}",
+          "lineHeight": "{lineHeight.normal}",
+          "letterSpacing": "{letterSpacing.wider}"
+        },
+        "type": "typography",
+        "description": "Header navigation links"
+      },
+      "button": {
+        "value": {
+          "fontFamily": "{fontFamily.sans}",
+          "fontWeight": "{fontWeight.regular}",
+          "fontSize": "{fontSize.sm}",
+          "lineHeight": "{lineHeight.normal}",
+          "letterSpacing": "{letterSpacing.wide}"
+        },
+        "type": "typography",
+        "description": "Button label"
+      },
+      "caption": {
+        "value": {
+          "fontFamily": "{fontFamily.sans}",
+          "fontWeight": "{fontWeight.book}",
+          "fontSize": "{fontSize.xs}",
+          "lineHeight": "{lineHeight.normal}",
+          "letterSpacing": "{letterSpacing.wide}"
+        },
+        "type": "typography",
+        "description": "Captions, product name, price, copyright"
+      }
+    }
+  },
+
+  "spacing": {
+    "spacing": {
+      "xs": { "value": "4", "type": "spacing", "description": "Compact gaps" },
+      "sm": { "value": "8", "type": "spacing", "description": "Inner element gaps" },
+      "md": { "value": "16", "type": "spacing", "description": "Card padding" },
+      "lg": { "value": "24", "type": "spacing", "description": "Intra-block" },
+      "xl": { "value": "32", "type": "spacing", "description": "Between blocks" },
+      "2xl": { "value": "48", "type": "spacing", "description": "Large blocks" },
+      "3xl": { "value": "64", "type": "spacing", "description": "Section spacing" },
+      "4xl": { "value": "96", "type": "spacing", "description": "Hero spacing" }
+    },
+    "container": {
+      "paddingDesktop": { "value": "40", "type": "spacing", "description": "Desktop page gutter" },
+      "paddingMobile": { "value": "16", "type": "spacing", "description": "Mobile page gutter" }
+    }
+  },
+
+  "radius": {
+    "radius": {
+      "base": { "value": "0", "type": "borderRadius", "description": "Live site default — everything sharp" },
+      "none": { "value": "0", "type": "borderRadius" },
+      "sm": { "value": "2", "type": "borderRadius", "description": "Reference scale (not used on site)" },
+      "md": { "value": "4", "type": "borderRadius", "description": "Reference scale (inputs)" },
+      "lg": { "value": "8", "type": "borderRadius", "description": "Reference scale (cards)" }
+    }
+  },
+
+  "effects": {
+    "shadow": {
+      "subtle": {
+        "value": { "x": "0", "y": "1", "blur": "2", "spread": "0", "color": "rgba(0,0,0,0.05)", "type": "dropShadow" },
+        "type": "boxShadow",
+        "description": "Subtle elevation"
+      },
+      "medium": {
+        "value": { "x": "0", "y": "4", "blur": "6", "spread": "0", "color": "rgba(0,0,0,0.07)", "type": "dropShadow" },
+        "type": "boxShadow",
+        "description": "Card hover"
+      }
+    },
+    "duration": {
+      "fast": { "value": "150ms", "type": "other" },
+      "normal": { "value": "300ms", "type": "other" },
+      "slow": { "value": "500ms", "type": "other" }
+    },
+    "easing": {
+      "standard": { "value": "cubic-bezier(0.4, 0, 0.2, 1)", "type": "other" },
+      "enter": { "value": "cubic-bezier(0, 0, 0.2, 1)", "type": "other" },
+      "exit": { "value": "cubic-bezier(0.4, 0, 1, 1)", "type": "other" }
+    }
+  },
+
+  "$themes": [
+    {
+      "id": "light",
+      "name": "Light",
+      "group": "Mode",
+      "selectedTokenSets": {
+        "primitives": "enabled",
+        "theme/light": "enabled",
+        "typography": "enabled",
+        "spacing": "enabled",
+        "radius": "enabled",
+        "effects": "enabled"
+      }
+    },
+    {
+      "id": "dark",
+      "name": "Dark",
+      "group": "Mode",
+      "selectedTokenSets": {
+        "primitives": "enabled",
+        "theme/dark": "enabled",
+        "typography": "enabled",
+        "spacing": "enabled",
+        "radius": "enabled",
+        "effects": "enabled"
+      }
+    }
+  ],
+
+  "$metadata": {
+    "tokenSetOrder": [
+      "primitives",
+      "theme/light",
+      "theme/dark",
+      "typography",
+      "spacing",
+      "radius",
+      "effects"
+    ]
+  }
+}
